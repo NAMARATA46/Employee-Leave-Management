@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HR Dashboard</title>
+</head>
+
+<body>
+
+    <h1>HR Dashboard</h1>
+
+    <h2>Employee Leave Applications</h2>
+
+    {% if applications %}
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Employee Name</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for application in applications %}
+
+        <tr>
+            <td>{{ application['id'] }}</td>
+            <td>{{ application['employee_name'] }}</td>
+            <td>{{ application['start_date'] }}</td>
+            <td>{{ application['end_date'] }}</td>
+            <td>{{ application['reason'] }}</td>
+            <td>{{ application['status'] }}</td>
+
+            <td>
+
+                {% if application['status'] == 'Pending' %}
+
+                <form action="{{ url_for('update_status', application_id=application['id'], status='Approved') }}" method="POST" style="display:inline;">
+                    <button type="submit">Approve</button>
+                </form>
+
+                <form action="{{ url_for('update_status', application_id=application['id'], status='Rejected') }}" method="POST" style="display:inline;">
+                    <button type="submit">Reject</button>
+                </form>
+
+                {% else %}
+
+                No action available
+
+                {% endif %}
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No leave applications available.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard">Back to Employee Dashboard</a>
+
+</body>
+</html>
+

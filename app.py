@@ -16,6 +16,7 @@ def home():
 def dashboard():
     return render_template("dashboard.html")
 
+
 @app.route("/leave-history")
 def leave_history():
 
@@ -31,6 +32,7 @@ def leave_history():
         "leave_history.html",
         applications=applications
     )
+
 
 @app.route("/apply-leave", methods=["GET", "POST"])
 def apply_leave():
@@ -61,6 +63,41 @@ def apply_leave():
     return render_template("apply_leave.html")
 
 
+@app.route("/hr-dashboard")
+def hr_dashboard():
+
+    connection = get_db_connection()
+
+    applications = connection.execute(
+        "SELECT * FROM leave_applications ORDER BY id DESC"
+    ).fetchall()
+
+    connection.close()
+
+    return render_template(
+        "hr_dashboard.html",
+        applications=applications
+    )
+
+
+@app.route("/update-status/<int:application_id>/<status>", methods=["POST"])
+def update_status(application_id, status):
+
+    if status not in ["Approved", "Rejected"]:
+        return "Invalid status", 400
+
+    connection = get_db_connection()
+
+    connection.execute(
+        "UPDATE leave_applications SET status = ? WHERE id = ?",
+        (status, application_id)
+    )
+
+    connection.commit()
+    connection.close()
+
+    return redirect(url_for("hr_dashboard"))
+
+
 if __name__ == "__main__":
     app.run(debug=True)
-
