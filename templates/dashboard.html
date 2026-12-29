@@ -1,40 +1,308 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Employee Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard | ELMS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
-<body>
+<body class="dashboard-page">
 
-    <h1>Employee Dashboard</h1>
+<div class="app-layout">
 
-    <h3>Welcome, Rahul!</h3>
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-    <p>Employee ID: EMP001</p>
-    <p>Department: IT</p>
-    <p>Available Leave Balance: 20 Days</p>
+        <div class="brand">
+            <div class="brand-icon">EL</div>
+            <div>
+                <h2>ELMS</h2>
+                <span>Employee Portal</span>
+            </div>
+        </div>
 
-    <br>
+        <p class="menu-label">MAIN MENU</p>
 
-    <a href="/apply-leave">
-        <button>Apply for Leave</button>
-    </a>
+        <nav class="sidebar-nav">
 
-    <br><br>
+            <a href="/dashboard" class="active">
+                <span>▦</span> Dashboard
+            </a>
 
-    <a href="/leave-history">
-        <button>View Leave History</button>
-    </a>
+            <a href="/apply-leave">
+                <span>＋</span> Apply for Leave
+            </a>
 
-    <br><br>
+            <a href="/leave-history">
+                <span>▤</span> Leave History
+            </a>
 
-    <a href="/hr-dashboard">
-        <button>HR Dashboard</button>
-    </a>
+        </nav>
 
-    <br><br>
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="avatar">
+                    {{ employee['employee_name'][0] | upper }}
+                </div>
 
-    <a href="/">Back to Home</a>
+                <div>
+                    <strong>{{ employee['employee_name'] }}</strong>
+                    <small>Employee</small>
+                </div>
+            </div>
+
+            <a href="/logout" class="sidebar-logout">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <p class="breadcrumb">Employee Portal / Dashboard</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="header-profile">
+                <div class="avatar">
+                    {{ employee['employee_name'][0] | upper }}
+                </div>
+
+                <div>
+                    <strong>{{ employee['employee_name'] }}</strong>
+                    <small>Employee ID: EMP{{ "%03d" | format(employee['id']) }}</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-banner">
+
+            <div>
+                <span class="welcome-tag">EMPLOYEE OVERVIEW</span>
+
+                <h2>Welcome back, {{ employee['employee_name'] }}!</h2>
+
+                <p>
+                    Here's an overview of your leave information
+                    and recent activity.
+                </p>
+            </div>
+
+            <a href="/apply-leave" class="primary-button">
+                + Apply for Leave
+            </a>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Available Leaves</span>
+                    <span class="stat-icon blue">◷</span>
+                </div>
+
+                <h2>{{ leave_balance }}</h2>
+                <p>Days remaining</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Total Requests</span>
+                    <span class="stat-icon purple">▤</span>
+                </div>
+
+                <h2>{{ statistics['total_requests'] or 0 }}</h2>
+                <p>All applications</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Pending Requests</span>
+                    <span class="stat-icon orange">◷</span>
+                </div>
+
+                <h2>{{ statistics['pending'] or 0 }}</h2>
+                <p>Awaiting HR decision</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Approved Requests</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+
+                <h2>{{ statistics['approved'] or 0 }}</h2>
+                <p>Successfully approved</p>
+            </div>
+
+        </section>
+
+
+        <!-- Leave Balance and Quick Actions -->
+        <section class="content-grid">
+
+            <div class="content-card balance-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Leave Balance</h3>
+                        <p>Your remaining annual leave balance</p>
+                    </div>
+                </div>
+
+                <div class="balance-number">
+                    {{ leave_balance }}
+                    <span>days</span>
+                </div>
+
+                <div class="balance-progress">
+                    <div class="balance-progress-fill"
+                         style="width: {{ [leave_balance * 5, 100] | min }}%;">
+                    </div>
+                </div>
+
+                <p class="balance-note">
+                    Based on your initial 20-day leave allocation.
+                </p>
+
+            </div>
+
+
+            <div class="content-card quick-actions">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Manage your leave activities</p>
+                    </div>
+                </div>
+
+                <a href="/apply-leave" class="quick-action-link">
+                    <span class="action-icon">＋</span>
+                    <span>
+                        <strong>Apply for Leave</strong>
+                        <small>Submit a new request</small>
+                    </span>
+                    <span class="action-arrow">→</span>
+                </a>
+
+                <a href="/leave-history" class="quick-action-link">
+                    <span class="action-icon">▤</span>
+                    <span>
+                        <strong>View Leave History</strong>
+                        <small>Check previous applications</small>
+                    </span>
+                    <span class="action-arrow">→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Applications -->
+        <section class="content-card recent-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Recent Leave Applications</h3>
+                    <p>Your latest five leave requests</p>
+                </div>
+
+                <a href="/leave-history" class="view-all">
+                    View All →
+                </a>
+            </div>
+
+
+            {% if recent_applications %}
+
+            <div class="table-wrapper">
+
+                <table class="leave-table">
+
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Days</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in recent_applications %}
+
+                        <tr>
+                            <td>#{{ application['id'] }}</td>
+                            <td>{{ application['start_date'] }}</td>
+                            <td>{{ application['end_date'] }}</td>
+                            <td>{{ application['total_days'] }}</td>
+                            <td>{{ application['reason'] }}</td>
+
+                            <td>
+                                <span class="status-badge
+                                    {{ application['status'] | lower }}">
+                                    {{ application['status'] }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h3>No leave applications yet</h3>
+                <p>Your recent leave requests will appear here.</p>
+
+                <a href="/apply-leave" class="primary-button">
+                    Apply for Leave
+                </a>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            Employee Leave Management System | Employee Portal
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>

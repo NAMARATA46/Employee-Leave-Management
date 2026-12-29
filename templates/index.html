@@ -1,18 +1,751 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Employee Leave Management</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova | Workforce Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263445;
+            background: #f5f7fb;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #ffffff;
+            min-height: 76px;
+            padding: 12px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo svg {
+            width: 45px;
+            height: 45px;
+        }
+
+        .logo-name {
+            font-size: 25px;
+            font-weight: 800;
+            color: #18365f;
+            letter-spacing: 1px;
+        }
+
+        .logo-tagline {
+            font-size: 9px;
+            color: #718096;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #34445a;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #2878d0;
+        }
+
+        .nav-contact {
+            background: #2369b5;
+            color: white !important;
+            padding: 11px 20px;
+            border-radius: 6px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            min-height: 510px;
+            padding: 110px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8, 20, 42, 0.88),
+                    rgba(8, 20, 42, 0.55),
+                    rgba(8, 20, 42, 0.35)
+                ),
+                url("https://www-s.ucloud.cn/2024/09/208720a12aeb8fcaad1d2006f2d7f770_1725870512609.jpeg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 8px 17px;
+            border: 1px solid rgba(255,255,255,0.45);
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+            background: rgba(255,255,255,0.10);
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            max-width: 850px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            font-size: 17px;
+            color: #e5edf8;
+            margin-bottom: 30px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #ffffff;
+            color: #174d88;
+            padding: 14px 27px;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #dcecff;
+            transform: translateY(-2px);
+        }
+
+        /* COMMON SECTION */
+        .section {
+            padding: 75px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: #2878d0;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            color: #18365f;
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: #718096;
+            font-size: 15px;
+        }
+
+        /* PORTAL CARDS */
+        .portal-section {
+            background: #ffffff;
+        }
+
+        .portal-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .portal-card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #e4eaf2;
+            box-shadow: 0 8px 25px rgba(20,50,90,0.07);
+            transition: 0.3s;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 32px rgba(20,50,90,0.12);
+        }
+
+        .portal-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 10px;
+            background: #eaf3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .portal-card h3 {
+            font-size: 22px;
+            color: #18365f;
+            margin-bottom: 10px;
+        }
+
+        .portal-card p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 23px;
+        }
+
+        .portal-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 19px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .button-primary {
+            background: #2369b5;
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: #174d88;
+        }
+
+        .button-outline {
+            border: 1px solid #2369b5;
+            color: #2369b5;
+        }
+
+        .button-outline:hover {
+            background: #eaf3ff;
+        }
+
+        /* FEATURES */
+        .features-section {
+            background: #f1f5fa;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px 22px;
+            border-radius: 10px;
+            border: 1px solid #e7edf4;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #18365f;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* CLIENT EXPERIENCES */
+        .reviews-section {
+            background: #ffffff;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            padding: 28px;
+            background: #f8fafd;
+            border: 1px solid #e7edf4;
+            border-radius: 10px;
+        }
+
+        .stars {
+            color: #e9a52c;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            color: #536276;
+            font-size: 14px;
+            margin-bottom: 22px;
+            min-height: 95px;
+        }
+
+        .review-person {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .review-person img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .review-person h4 {
+            color: #18365f;
+            font-size: 14px;
+        }
+
+        .review-person span {
+            color: #8793a3;
+            font-size: 12px;
+        }
+
+        .review-note {
+            text-align: center;
+            font-size: 11px;
+            color: #8793a3;
+            margin-top: 25px;
+        }
+
+        /* CONTACT */
+        .contact-section {
+            background: #edf3fa;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .contact-card {
+            padding: 25px;
+            background: white;
+            border-radius: 9px;
+        }
+
+        .contact-card h3 {
+            color: #18365f;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .contact-card p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #10243f;
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #b8c6d8;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 900px) {
+            .features-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .reviews-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                min-height: 430px;
+                padding: 75px 6%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .portal-container,
+            .features-container,
+            .reviews-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 55px 6%;
+            }
+
+            .section-heading h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>TechNova Solutions</h1>
-    <h2>Employee Leave Management System</h2>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
 
-    <p>Welcome to the Employee Leave Management Portal.</p>
+        <a href="/" class="logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 L88 27 L88 72 L50 95 L12 72 L12 27 Z"
+                      fill="none" stroke="#2878d0" stroke-width="7"/>
+                <path d="M30 35 L50 23 L70 35 L70 60 L50 73 L30 60 Z"
+                      fill="none" stroke="#18365f" stroke-width="6"/>
+                <path d="M50 23 V73 M30 47 H70"
+                      stroke="#2878d0" stroke-width="5"/>
+                <circle cx="50" cy="47" r="7" fill="#2878d0"/>
+            </svg>
 
-    <a href="/dashboard">
-        <button>Go to Employee Dashboard</button>
-    </a>
+            <div>
+                <div class="logo-name">TechNova</div>
+                <div class="logo-tagline">TECHNOLOGY SOLUTIONS</div>
+            </div>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#reviews">Experiences</a>
+            <a href="#contact" class="nav-contact">Contact Us</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-label">SMARTER WORKFORCE MANAGEMENT</div>
+
+        <h1>Simplifying Workforce Management</h1>
+
+        <p>
+            A smarter way to manage employee leave applications,
+            track leave balances, and simplify HR operations
+            through one centralized platform.
+        </p>
+
+        <a href="#portals" class="hero-button">Explore Our Platform</a>
+
+    </section>
+
+
+    <!-- EMPLOYEE AND HR PORTALS -->
+    <section class="section portal-section" id="portals">
+
+        <div class="section-heading">
+            <span>PORTAL ACCESS</span>
+            <h2>Welcome to TechNova</h2>
+            <p>Select the portal you want to access.</p>
+        </div>
+
+        <div class="portal-container">
+
+            <div class="portal-card">
+
+                <div class="portal-icon">👨‍💼</div>
+
+                <h3>Employee Portal</h3>
+
+                <p>
+                    Access your employee account, apply for leave,
+                    check your leave balance, and track application status.
+                </p>
+
+                <div class="portal-actions">
+                    <a href="{{ url_for('login') }}"
+                       class="button button-primary">
+                        Employee Login
+                    </a>
+
+                    <a href="{{ url_for('register') }}"
+                       class="button button-outline">
+                        Register
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="portal-card">
+
+                <div class="portal-icon">🏢</div>
+
+                <h3>HR Portal</h3>
+
+                <p>
+                    View employee leave applications, review requests,
+                    and manage leave approvals from one place.
+                </p>
+
+                <div class="portal-actions">
+                    <a href="{{ url_for('hr_dashboard') }}"
+                       class="button button-primary">
+                        Access HR Portal
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="section features-section" id="features">
+
+        <div class="section-heading">
+            <span>OUR PLATFORM</span>
+            <h2>Features Designed for Simplicity</h2>
+            <p>Essential workforce management capabilities in one place.</p>
+        </div>
+
+        <div class="features-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Leave Applications</h3>
+                <p>Submit leave requests through a simple online form.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Leave Balance</h3>
+                <p>View available leave balance and track usage.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Request Tracking</h3>
+                <p>Monitor pending, approved, and rejected requests.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>HR Management</h3>
+                <p>Review and manage employee leave applications.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLIENT EXPERIENCES -->
+    <section class="section reviews-section" id="reviews">
+
+        <div class="section-heading">
+            <span>CLIENT EXPERIENCES</span>
+            <h2>What People Say</h2>
+            <p>Illustrative experiences highlighting the platform's intended benefits.</p>
+        </div>
+
+        <div class="reviews-container">
+
+            <div class="review-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p class="review-text">
+                    "A centralized leave management system makes
+                    it easier to organize employee requests and
+                    keep track of leave information."
+                </p>
+
+                <div class="review-person">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg"
+                         alt="Illustrative profile">
+
+                    <div>
+                        <h4>Priya Sharma</h4>
+                        <span>Human Resources Professional</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p class="review-text">
+                    "Having employee information and leave requests
+                    available in one place can simplify everyday
+                    workforce operations."
+                </p>
+
+                <div class="review-person">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg"
+                         alt="Illustrative profile">
+
+                    <div>
+                        <h4>Rahul Mehta</h4>
+                        <span>Operations Manager</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p class="review-text">
+                    "A straightforward employee portal helps staff
+                    submit requests and check their leave information
+                    without unnecessary paperwork."
+                </p>
+
+                <div class="review-person">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                         alt="Illustrative profile">
+
+                    <div>
+                        <h4>Ananya Patel</h4>
+                        <span>Business Operations Executive</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="review-note">
+            Illustrative testimonials and fictional identities.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+
+        <div class="section-heading">
+            <span>GET IN TOUCH</span>
+            <h2>Contact Information</h2>
+            <p>Connect with the TechNova team.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-card">
+                <h3>📧 Email</h3>
+                <p>contact@technovasolutions.example</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>📍 Location</h3>
+                <p>Pune, Maharashtra, India</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>🕒 Working Hours</h3>
+                <p>Monday – Friday | 9:00 AM – 6:00 PM</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-logo">⬡ TechNova</div>
+
+        <p>Technology Solutions | Smarter Workforce Management</p>
+
+        <p>
+            © 2026 TechNova. All rights reserved.
+        </p>
+
+    </footer>
 
 </body>
 </html>

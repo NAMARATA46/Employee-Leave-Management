@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Employee Registration | TechNova</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        min-height: 100vh;
+        background:
+            linear-gradient(rgba(9, 25, 49, 0.78), rgba(9, 25, 49, 0.88)),
+            url("https://www-s.ucloud.cn/2024/09/208720a12aeb8fcaad1d2006f2d7f770_1725870512609.jpeg");
+
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* NAVIGATION */
+    .navbar {
+        background: white;
+        padding: 15px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+    }
+
+    .logo svg {
+        width: 42px;
+        height: 42px;
+    }
+
+    .logo-name {
+        color: #18365f;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .logo-tagline {
+        color: #718096;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .home-link {
+        color: #2369b5;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .home-link:hover {
+        color: #10243f;
+    }
+
+    /* MAIN CONTENT */
+    .main-container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 20px;
+    }
+
+    /* REGISTRATION CARD */
+    .register-card {
+        background: white;
+        width: 100%;
+        max-width: 460px;
+        padding: 40px;
+        border-radius: 13px;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+    }
+
+    .register-icon {
+        width: 65px;
+        height: 65px;
+        background: #eaf3ff;
+        color: #2369b5;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        margin: 0 auto 20px;
+    }
+
+    .register-heading {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .register-heading h1 {
+        color: #18365f;
+        font-size: 27px;
+        margin-bottom: 9px;
+    }
+
+    .register-heading p {
+        color: #7b8797;
+        font-size: 14px;
+    }
+
+    /* FORM */
+    .form-group {
+        margin-bottom: 19px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #34445a;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #d9e1eb;
+        border-radius: 6px;
+        outline: none;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .form-group input:focus {
+        border-color: #2878d0;
+        box-shadow: 0 0 0 3px rgba(40,120,208,0.12);
+    }
+
+    .password-hint {
+        color: #8793a3;
+        font-size: 11px;
+        margin-top: 7px;
+    }
+
+    .register-button {
+        width: 100%;
+        padding: 14px;
+        background: #2369b5;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 7px;
+        transition: 0.3s;
+    }
+
+    .register-button:hover {
+        background: #174d88;
+    }
+
+    /* MESSAGES */
+    .flash-message {
+        padding: 11px 13px;
+        background: #fff0f0;
+        border: 1px solid #f3cccc;
+        color: #a52b2b;
+        border-radius: 6px;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    /* LOGIN LINK */
+    .login-link {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 13px;
+        color: #718096;
+    }
+
+    .login-link a {
+        color: #2369b5;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .login-link a:hover {
+        text-decoration: underline;
+    }
+
+    /* FOOTER */
+    footer {
+        text-align: center;
+        padding: 18px;
+        color: #dce6f3;
+        font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 500px) {
+        .register-card {
+            padding: 30px 23px;
+        }
+
+        .navbar {
+            padding: 13px 5%;
+        }
+    }
+</style>
+
+
+</head>
+
+<body>
+
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+
+    <a href="/" class="logo">
+
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+
+            <path d="M50 5 L88 27 L88 72 L50 95 L12 72 L12 27 Z"
+                  fill="none" stroke="#2878d0" stroke-width="7"/>
+
+            <path d="M30 35 L50 23 L70 35 L70 60 L50 73 L30 60 Z"
+                  fill="none" stroke="#18365f" stroke-width="6"/>
+
+            <path d="M50 23 V73 M30 47 H70"
+                  stroke="#2878d0" stroke-width="5"/>
+
+            <circle cx="50" cy="47" r="7" fill="#2878d0"/>
+
+        </svg>
+
+        <div>
+            <div class="logo-name">TechNova</div>
+            <div class="logo-tagline">TECHNOLOGY SOLUTIONS</div>
+        </div>
+
+    </a>
+
+    <a href="/" class="home-link">← Back to Home</a>
+
+</nav>
+
+
+<!-- REGISTRATION FORM -->
+<main class="main-container">
+
+    <div class="register-card">
+
+        <div class="register-icon">👤</div>
+
+        <div class="register-heading">
+            <h1>Employee Registration</h1>
+            <p>Create your employee account to get started.</p>
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <div class="form-group">
+
+                <label for="employee_name">Employee Name</label>
+
+                <input
+                    type="text"
+                    id="employee_name"
+                    name="employee_name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <p class="password-hint">
+                    Password must contain at least 8 characters.
+                </p>
+
+            </div>
+
+
+            <button type="submit" class="register-button">
+                Create Employee Account
+            </button>
+
+        </form>
+
+
+        <div class="login-link">
+            Already registered?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    © 2026 TechNova | Technology Solutions
+</footer>
+
+
+</body>
+</html>

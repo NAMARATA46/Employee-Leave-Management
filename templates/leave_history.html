@@ -1,50 +1,191 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Employee Leave History</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
-<body>
+<body class="dashboard-page">
 
-    <h1>Employee Leave History</h1>
+<div class="app-layout">
 
-    {% if applications %}
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-    <table border="1" cellpadding="10">
+        <div class="brand">
+            <h2>ELMS</h2>
+            <p>Employee Portal</p>
+        </div>
 
-        <tr>
-            <th>ID</th>
-            <th>Employee Name</th>
-            <th>Start Date</th>
-            <th>End Date</th>
-            <th>Reason</th>
-            <th>Status</th>
-        </tr>
+        <nav class="sidebar-nav">
 
-        {% for application in applications %}
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
 
-        <tr>
-            <td>{{ application['id'] }}</td>
-            <td>{{ application['employee_name'] }}</td>
-            <td>{{ application['start_date'] }}</td>
-            <td>{{ application['end_date'] }}</td>
-            <td>{{ application['reason'] }}</td>
-            <td>{{ application['status'] }}</td>
-        </tr>
+            <a href="{{ url_for('apply_leave') }}">
+                Apply for Leave
+            </a>
 
-        {% endfor %}
+            <a href="{{ url_for('leave_history') }}" class="active">
+                Leave History
+            </a>
 
-    </table>
+        </nav>
 
-    {% else %}
+        <div class="sidebar-bottom">
 
-    <p>No leave applications found.</p>
+            <div class="avatar">
+                {{ employee['employee_name'][0]|upper }}
+            </div>
 
-    {% endif %}
+            <div>
+                <strong>{{ employee['employee_name'] }}</strong>
+                <p>Employee</p>
+            </div>
 
-    <br>
+            <a href="{{ url_for('logout') }}" class="sidebar-logout">
+                Logout
+            </a>
 
-    <a href="/dashboard">Back to Dashboard</a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <p class="breadcrumb">Employee Portal / Leave History</p>
+                <h2>Leave History</h2>
+            </div>
+
+            <div class="header-profile">
+                {{ employee['employee_name'] }}
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+
+            <div>
+                <h1>Your Leave Applications</h1>
+                <p>View and track all your submitted leave requests.</p>
+            </div>
+
+            <a href="{{ url_for('apply_leave') }}" class="primary-button">
+                + Apply for Leave
+            </a>
+
+        </section>
+
+
+        <!-- Leave History Table -->
+        <section class="content-card recent-section">
+
+            <div class="section-heading">
+                <h3>Application Records</h3>
+                <p>Your leave application details and approval status.</p>
+            </div>
+
+            {% if applications %}
+
+            <div class="table-wrapper">
+
+                <table class="leave-table">
+
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Total Days</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                        <tr>
+
+                            <td>#{{ application['id'] }}</td>
+
+                            <td>{{ application['start_date'] }}</td>
+
+                            <td>{{ application['end_date'] }}</td>
+
+                            <td>{{ application['total_days'] }}</td>
+
+                            <td>{{ application['reason'] }}</td>
+
+                            <td>
+
+                                {% if application['status'] == 'Approved' %}
+
+                                    <span class="status-badge approved">
+                                        Approved
+                                    </span>
+
+                                {% elif application['status'] == 'Rejected' %}
+
+                                    <span class="status-badge rejected">
+                                        Rejected
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge pending">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h3>No Leave Applications Yet</h3>
+                <p>You haven't submitted any leave requests.</p>
+
+                <a href="{{ url_for('apply_leave') }}" class="primary-button">
+                    Apply for Leave
+                </a>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            Employee Leave Management System
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>

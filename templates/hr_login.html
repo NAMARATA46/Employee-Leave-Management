@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HR Login | TechNova</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(8, 20, 38, 0.78), rgba(8, 20, 38, 0.88)),
+                url("https://www-s.ucloud.cn/2024/09/208720a12aeb8fcaad1d2006f2d7f770_1725870512609.jpeg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo svg {
+            width: 43px;
+            height: 43px;
+        }
+
+        .logo h2 {
+            color: #12345a;
+            font-size: 23px;
+        }
+
+        .logo small {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #64748b;
+            margin-top: 3px;
+        }
+
+        .home-link {
+            text-decoration: none;
+            color: #12345a;
+            font-weight: bold;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 15px;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 42px;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon {
+            width: 70px;
+            height: 70px;
+            background: #e8f0fb;
+            color: #174b83;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #17385f;
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #34445a;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2765a5;
+            box-shadow: 0 0 0 3px rgba(39, 101, 165, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #174b83;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #10365f;
+        }
+
+        .flash {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 11px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .security-note {
+            margin-top: 23px;
+            padding-top: 18px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            color: #dbeafe;
+            font-size: 12px;
+        }
+
+        @media(max-width: 480px) {
+            .login-card {
+                padding: 30px 22px;
+            }
+
+            nav {
+                padding: 0 5%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+
+        <a href="{{ url_for('home') }}" class="logo">
+
+            <svg viewBox="0 0 100 100" fill="none">
+                <path d="M50 5 L90 27 V73 L50 95 L10 73 V27 Z"
+                      stroke="#174b83" stroke-width="7"/>
+
+                <path d="M30 35 L50 23 L70 35 V65 L50 77 L30 65 Z"
+                      fill="#174b83"/>
+
+                <path d="M40 50 H60 M50 40 V60"
+                      stroke="white" stroke-width="5"
+                      stroke-linecap="round"/>
+            </svg>
+
+            <div>
+                <h2>TechNova</h2>
+                <small>TECHNOLOGY SOLUTIONS</small>
+            </div>
+
+        </a>
+
+        <a href="{{ url_for('home') }}" class="home-link">
+            Back to Home
+        </a>
+
+    </nav>
+
+
+    <main class="container">
+
+        <div class="login-card">
+
+            <div class="icon">♙</div>
+
+            <h1>HR Portal Login</h1>
+
+            <p class="subtitle">
+                Sign in to manage employee leave applications.
+            </p>
+
+
+            {% with messages = get_flashed_messages() %}
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="flash">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <form method="POST" action="{{ url_for('hr_login') }}">
+
+                <label for="email">HR Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your HR email"
+                    required
+                >
+
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+
+                <button type="submit">
+                    Sign In to HR Portal
+                </button>
+
+            </form>
+
+
+            <div class="security-note">
+                🔒 Authorized HR personnel only.<br>
+                Your account is protected by secure password authentication.
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        © 2026 TechNova Technology Solutions. All rights reserved.
+    </footer>
+
+</body>
+</html>
+

@@ -1,42 +1,227 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apply for Leave</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
-<body>
+<body class="dashboard-page">
 
-    <h1>Employee Leave Application</h1>
+<div class="app-layout">
 
-    <form method="POST">
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-        <label>Employee Name:</label>
-        <input type="text" name="employee_name" required>
+        <div class="brand">
+            <h2>ELMS</h2>
+            <p>Employee Portal</p>
+        </div>
 
-        <br><br>
+        <nav class="sidebar-nav">
 
-        <label>Start Date:</label>
-        <input type="date" name="start_date" required>
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
 
-        <br><br>
+            <a href="{{ url_for('apply_leave') }}" class="active">
+                Apply for Leave
+            </a>
 
-        <label>End Date:</label>
-        <input type="date" name="end_date" required>
+            <a href="{{ url_for('leave_history') }}">
+                Leave History
+            </a>
 
-        <br><br>
+        </nav>
 
-        <label>Reason:</label>
-        <textarea name="reason" required></textarea>
+        <div class="sidebar-bottom">
 
-        <br><br>
+            <div class="avatar">
+                {{ employee['employee_name'][0]|upper }}
+            </div>
 
-        <button type="submit">Submit Leave Request</button>
+            <div>
+                <strong>{{ employee['employee_name'] }}</strong>
+                <p>Employee</p>
+            </div>
 
-    </form>
+            <a href="{{ url_for('logout') }}" class="sidebar-logout">
+                Logout
+            </a>
 
-    <br>
+        </div>
 
-    <a href="/dashboard">Back to Dashboard</a>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <p class="breadcrumb">Employee Portal / Apply for Leave</p>
+                <h2>Apply for Leave</h2>
+            </div>
+
+            <div class="header-profile">
+                {{ employee['employee_name'] }}
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+
+            <div>
+                <h1>Submit a Leave Request</h1>
+                <p>Complete the form below to request time off.</p>
+            </div>
+
+        </section>
+
+
+        <!-- Form Layout -->
+        <section class="content-grid">
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h3>Leave Application Form</h3>
+                    <p>Enter your leave details carefully.</p>
+                </div>
+
+                <form method="POST">
+
+                    <div class="form-group">
+
+                        <label>Employee Name</label>
+
+                        <input
+                            type="text"
+                            value="{{ employee['employee_name'] }}"
+                            readonly
+                        >
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="start_date">Start Date</label>
+
+                            <input
+                                type="date"
+                                id="start_date"
+                                name="start_date"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="end_date">End Date</label>
+
+                            <input
+                                type="date"
+                                id="end_date"
+                                name="end_date"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reason">Reason for Leave</label>
+
+                        <textarea
+                            id="reason"
+                            name="reason"
+                            placeholder="Please explain why you need leave..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <a href="{{ url_for('dashboard') }}" class="secondary-button">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="submit-button">
+                            Submit Leave Request
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- Leave Information -->
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h3>Leave Information</h3>
+                    <p>Your current leave details.</p>
+                </div>
+
+
+                <div class="balance-number">
+                    {{ leave_balance }}
+                    <span>Days Available</span>
+                </div>
+
+
+                <div class="guideline-item">
+                    <strong>Available Balance</strong>
+                    <p>You currently have {{ leave_balance }} leave days available.</p>
+                </div>
+
+
+                <div class="guideline-item">
+                    <strong>Inclusive Dates</strong>
+                    <p>Both your start date and end date count as leave days.</p>
+                </div>
+
+
+                <div class="guideline-item">
+                    <strong>Approval Process</strong>
+                    <p>Your leave request remains pending until HR processes it.</p>
+                </div>
+
+
+                <div class="guideline-item">
+                    <strong>Important</strong>
+                    <p>Your leave balance is deducted only after HR approves your request.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            Employee Leave Management System
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>
