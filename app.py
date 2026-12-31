@@ -434,14 +434,54 @@ def hr_logout():
 
     return redirect(url_for("hr_login"))
 
-
 # =========================================
-# HR DASHBOARD
+# HR HOME DASHBOARD
 # =========================================
 
 @app.route("/hr")
 @hr_login_required
 def hr_dashboard():
+
+    connection = get_db_connection()
+
+    pending_count = connection.execute(
+        "SELECT COUNT(*) FROM leave_applications WHERE status = 'Pending'"
+    ).fetchone()[0]
+
+    approved_count = connection.execute(
+        "SELECT COUNT(*) FROM leave_applications WHERE status = 'Approved'"
+    ).fetchone()[0]
+
+    rejected_count = connection.execute(
+        "SELECT COUNT(*) FROM leave_applications WHERE status = 'Rejected'"
+    ).fetchone()[0]
+
+    employee_count = connection.execute(
+        "SELECT COUNT(*) FROM employees"
+    ).fetchone()[0]
+
+    connection.close()
+
+    statistics = {
+        "pending": pending_count,
+        "approved": approved_count,
+        "rejected": rejected_count,
+        "employees": employee_count
+    }
+
+    return render_template(
+        "hr_home.html",
+        statistics=statistics
+    )
+
+
+# =========================================
+# HR LEAVE APPLICATIONS
+# =========================================
+
+@app.route("/hr/leaves")
+@hr_login_required
+def hr_leave_applications():
 
     connection = get_db_connection()
 
@@ -471,7 +511,7 @@ def update_status(leave_id, status):
 
     if status not in ["Approved", "Rejected"]:
         flash("Invalid leave status.")
-        return redirect(url_for("hr_dashboard"))
+        return redirect(url_for("hr_leave_applications"))
 
     connection = get_db_connection()
 
@@ -487,12 +527,12 @@ def update_status(leave_id, status):
     if application is None:
         connection.close()
         flash("Leave application not found.")
-        return redirect(url_for("hr_dashboard"))
+        return redirect(url_for("hr_leave_applications"))
 
     if application["status"] != "Pending":
         connection.close()
         flash("This application has already been processed.")
-        return redirect(url_for("hr_dashboard"))
+        return redirect(url_for("hr_leave_applications"))
 
     if status == "Approved":
 
@@ -508,12 +548,12 @@ def update_status(leave_id, status):
         if employee is None:
             connection.close()
             flash("Employee record not found.")
-            return redirect(url_for("hr_dashboard"))
+            return redirect(url_for("hr_leave_applications"))
 
         if employee["leave_balance"] < application["total_days"]:
             connection.close()
             flash("Insufficient employee leave balance.")
-            return redirect(url_for("hr_dashboard"))
+            return redirect(url_for("hr_leave_applications"))
 
         connection.execute(
             """
@@ -538,7 +578,7 @@ def update_status(leave_id, status):
 
     flash(f"Leave application {status.lower()} successfully.")
 
-    return redirect(url_for("hr_dashboard"))
+    return redirect(url_for("hr_leave_applications"))
 
 
 # =========================================
